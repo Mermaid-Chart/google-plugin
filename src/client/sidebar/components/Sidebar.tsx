@@ -10,6 +10,7 @@ import {
 import { serverFunctions } from '../../utils/serverFunctions';
 import { buildUrl, compressBase64Image } from '../../utils/helpers';
 import useAuth from '../../hooks/useAuth';
+import useCollabLogout from '../../hooks/useCollabLogout';
 import Button from '../../components/button';
 import { showAlertDialog } from '../../utils/alert';
 import analytics from '../../../analytics/analytics';
@@ -40,7 +41,8 @@ const Sidebar = () => {
   const [updateDiagramsState, setUpdateDiagramsState] = useState('idle');
   const [editingDiagram, setEditingDiagram] = useState<string | null>(null);
   const [removingDiagram, setRemovingDiagram] = useState<string | null>(null);
-  const { authState, authStatus, getAuth, signOut } = useAuth();
+  const { authState, authStatus, getAuth, signOut, reconnect } = useAuth();
+  useCollabLogout(reconnect);
 
   // State for background insertion processing
   const [isProcessingInsertion, setIsProcessingInsertion] = useState(false);

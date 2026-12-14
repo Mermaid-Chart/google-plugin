@@ -6,6 +6,7 @@ import {
 } from '../../utils/helpers';
 
 import useAuth from '../../hooks/useAuth';
+import { useDialogCollabLogout } from '../../hooks/useCollabLogout';
 import { serverFunctions } from '../../utils/serverFunctions';
 import { CircularProgress, Container, Typography, Box } from '@mui/material';
 import { showAlertDialog } from '../../utils/alert';
@@ -14,6 +15,7 @@ const editUrl = localStorage.getItem('editUrl');
 
 const SelectDiagramDialog = () => {
   const { authState, authStatus } = useAuth();
+  useDialogCollabLogout();
   const [diagramsUrl, setDiagramsUrl] = useState('');
   const [iframeLoading, setIframeLoading] = useState(true);
   const [isInserting, setIsInserting] = useState(false);

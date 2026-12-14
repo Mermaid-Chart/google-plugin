@@ -6,11 +6,13 @@ import {
   compressBase64Image,
 } from '../../utils/helpers';
 import useAuth from '../../hooks/useAuth';
+import { useDialogCollabLogout } from '../../hooks/useCollabLogout';
 import { showAlertDialog } from '../../utils/alert';
 import { CircularProgress, Container, Typography, Box } from '@mui/material';
 
 const EditDiagramDialog = () => {
   const { authState, authStatus } = useAuth();
+  useDialogCollabLogout();
   const [diagramsUrl, setDiagramsUrl] = useState('');
   const [iframeLoading, setIframeLoading] = useState(true);
   const [isInserting, setIsInserting] = useState(false);

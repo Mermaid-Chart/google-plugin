@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { buildUrl } from '../../utils/helpers';
 import useAuth from '../../hooks/useAuth';
+import { useDialogCollabLogout } from '../../hooks/useCollabLogout';
 import { CircularProgress, Container, Typography } from '@mui/material';
 
 const previewUrl = localStorage.getItem('previewUrl');
 
 const PreviewDiagramDialog = () => {
   const { authState, authStatus } = useAuth();
+  useDialogCollabLogout();
   const [diagramsUrl, setDiagramsUrl] = useState('');
 
   useEffect(() => {

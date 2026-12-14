@@ -38,8 +38,7 @@ const useAuth = () => {
     getAuth();
   }, [getAuth]);
 
-  const signOut = async () => {
-    analytics.trackLogout();
+  const resetAndRecheck = async () => {
     try {
       await serverFunctions.resetOAuth();
       setTimeout(async () => {
@@ -50,7 +49,15 @@ const useAuth = () => {
     }
   };
 
-  return { authState, authStatus, getAuth, signOut };
+  const signOut = async () => {
+    analytics.trackLogout();
+    await resetAndRecheck();
+  };
+
+  // Collab rejected the stored token: drop it so the Sign in screen comes back.
+  const reconnect = resetAndRecheck;
+
+  return { authState, authStatus, getAuth, signOut, reconnect };
 };
 
 export default useAuth;

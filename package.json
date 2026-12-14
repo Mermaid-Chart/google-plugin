@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "lint": "eslint .",
+    "test": "vitest run --config vitest.config.ts",
     "login": "npx clasp login",
     "setup": "rimraf .clasp.json && mkdirp dist && npx clasp create --type sheets --title \"My React Project\" --rootDir ./dist && mv ./dist/.clasp.json ./.clasp.json && rimraf dist",
     "open": "npx clasp open --addon",
@@ -81,6 +82,7 @@
     "typescript": "^5.2.2",
     "vite": "^5.2.0",
     "vite-plugin-singlefile": "^2.0.1",
-    "vite-plugin-static-copy": "^1.0.1"
+    "vite-plugin-static-copy": "^1.0.1",
+    "vitest": "^2.1.9"
   }
 }
